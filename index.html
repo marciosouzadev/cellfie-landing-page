@@ -9,10 +9,10 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; form-action 'self'; frame-src 'none'; child-src 'none'; object-src 'none'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#0D0D0E">
+  <meta name="theme-color" content="#070708">
   <meta name="robots" content="index, follow, max-image-preview:large">
 
-  <title>Cellfie Barreirinha</title>
+  <title>Cellfie Barreirinha — Acessórios e Assistência Técnica de Celulares</title>
   <meta name="description" content="Cellfie — acessórios e assistência técnica de celulares no Barreirinha, Curitiba. Dentro do Supermercado Condor da Av. Anita Garibaldi. Troca de tela, troca de bateria, películas e orçamento sem compromisso.">
   <link rel="canonical" href="https://marciosouzadev.github.io/cellfie-landing-page/">
 
@@ -28,6 +28,7 @@
   <link rel="icon" type="image/jpeg" href="logo.jpeg">
   <link rel="apple-touch-icon" href="logo.jpeg">
 
+  <link rel="preload" as="font" type="font/woff2" href="fonts/archivo-latin.woff2" crossorigin>
   <link rel="preload" as="image" href="img/loja.webp" type="image/webp">
   <link rel="stylesheet" href="styles.css">
 
@@ -55,41 +56,41 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <!-- Ícones (SVG embutido, sem requisições externas) -->
   <svg class="icon-defs" aria-hidden="true" focusable="false" width="0" height="0">
     <defs>
+      <symbol id="i-logo" viewBox="0 0 40 52"><path d="M33 14v-4a6 6 0 0 0-6-6H11a6 6 0 0 0-6 6v32a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6v-6" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="12.5" r="2.6" fill="currentColor"/><rect x="31" y="18.5" width="4" height="4" rx="1" fill="currentColor"/></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
       <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.4 2"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-crack" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="2.5"/><path d="M11 2.5 12.5 8 10 11l3.5 4-1.5 6.5"/></symbol>
+      <symbol id="i-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 10.5v3M6 10v4M9.5 10v4"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v3.5a6 6 0 0 1-12 0Z M12 16.5V22"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="m11 3 1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8Z"/><path d="m18.5 15 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8Z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+      <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="1.5"/><rect x="16" y="14" width="5" height="7" rx="1.5"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol>
       <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M15.5 4.5a4.5 4.5 0 0 0-5.9 5.6L4 15.7 8.3 20l5.6-5.6a4.5 4.5 0 0 0 5.6-5.9l-2.7 2.7-2.8-.6-.6-2.8 2.5-2.5Z"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4h2.5l2.2 11h10.6L21 7.5H6.4"/><circle cx="9.5" cy="19.5" r="1.4"/><circle cx="17" cy="19.5" r="1.4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></symbol>
       <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+      <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></symbol>
       <symbol id="i-whats" viewBox="0 0 24 24"><path d="M19 5A9.8 9.8 0 0 0 4.4 17.7L3 22l4.4-1.4A9.8 9.8 0 1 0 19 5Zm-7 17.8a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.25-.13-1.5-.74-1.7-.82-.23-.09-.4-.13-.56.12-.16.25-.64.82-.79.99-.14.16-.29.18-.54.06-1.5-.75-2.48-1.34-3.47-3.03-.26-.45.26-.42.75-1.4.08-.16.04-.3-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.41-.56-.42h-.48c-.16 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.16 1.75 2.67 4.25 3.74 1.58.68 2.2.74 2.99.62.48-.07 1.5-.61 1.71-1.2.21-.59.21-1.09.15-1.2-.06-.11-.22-.17-.47-.29Z" stroke="none" fill="currentColor"/></symbol>
     </defs>
   </svg>
 
-  <!-- Barra superior -->
-  <div class="topbar" id="topo">
-    <div class="wrap topbar__inner">
-      <span class="topbar__item">
-        <svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>
-        Av. Anita Garibaldi, 6148 — Barreirinha, Curitiba
-      </span>
-      <span class="topbar__item topbar__item--hours">
-        <svg class="ic" aria-hidden="true"><use href="#i-clock"></use></svg>
-        Seg a sex 9h–18h · Sáb 9h–13h
-      </span>
-      <a class="topbar__social" href="https://instagram.com/celfie_barreirinha" target="_blank" rel="noopener noreferrer">@celfie_barreirinha</a>
-    </div>
-  </div>
-
   <!-- Cabeçalho -->
   <header class="site-header">
     <div class="wrap site-header__inner">
-      <a class="brand" href="#topo" aria-label="Cellfie — página inicial">
-        <img class="brand__logo" src="logo.jpeg" width="168" height="42" alt="Cellfie — Acessórios e Assistência">
+      <a class="brand" href="#inicio" aria-label="Cellfie — página inicial">
+        <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+        <span class="brand__text">
+          <span class="brand__name">Cellfie</span>
+          <span class="brand__tag">Acessórios e assistência</span>
+        </span>
       </a>
 
       <nav class="nav" aria-label="Navegação principal">
@@ -97,12 +98,12 @@
           <span></span><span></span><span></span>
         </button>
         <ul class="nav__links" id="menu-principal">
-          <li><a href="#servicos">Serviços</a></li>
-          <li><a href="#diferenciais">Diferenciais</a></li>
-          <li><a href="#loja">A loja</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a href="#servicos"><span class="nav__num">01</span>Serviços</a></li>
+          <li><a href="#como-funciona"><span class="nav__num">02</span>Como funciona</a></li>
+          <li><a href="#diferenciais"><span class="nav__num">03</span>Diferenciais</a></li>
+          <li><a href="#loja"><span class="nav__num">04</span>A loja</a></li>
         </ul>
-        <a class="btn btn--primary btn--sm" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--primary btn--sm nav__cta" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
           <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
           WhatsApp
         </a>
@@ -113,143 +114,282 @@
   <main id="conteudo">
 
     <!-- Hero -->
-    <section class="hero" id="inicio">
-      <div class="hero__copy">
-        <p class="eyebrow">Acessórios · Assistência técnica</p>
-        <h1>O cuidado que o seu celular merece, aqui no Barreirinha</h1>
-        <p class="hero__lead">
-          A Cellfie é a nova loja de acessórios e assistência técnica de celulares em Curitiba,
-          dentro do Supermercado Condor da Avenida Anita Garibaldi. Atendimento rápido,
-          peças com garantia e orçamento sem compromisso.
-        </p>
-        <div class="hero__actions">
-          <a class="btn btn--primary" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
-            <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
-            Falar no WhatsApp
-          </a>
-          <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Anita%20Garibaldi%2C%206148%2C%20Barreirinha%2C%20Curitiba%20-%20PR" target="_blank" rel="noopener noreferrer">
-            Como chegar
-            <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg>
-          </a>
+    <section class="hero" id="inicio" data-spotlight>
+      <div class="hero__bg" aria-hidden="true">
+        <span class="hero__grid"></span>
+        <span class="hero__orb hero__orb--a"></span>
+        <span class="hero__orb hero__orb--b"></span>
+        <span class="hero__spot"></span>
+      </div>
+
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <p class="pill" data-reveal>
+            <span class="status-dot" data-status-dot></span>
+            <span data-status>Seg a sex 9h–18h · Sáb 9h–13h</span>
+          </p>
+
+          <h1 class="hero__title" data-reveal>
+            <span class="hero__line">Celular</span>
+            <span class="hero__line">quebrou?</span>
+            <span class="hero__line hero__line--neon">A gente resolve.</span>
+          </h1>
+
+          <p class="hero__lead" data-reveal>
+            A Cellfie é a nova loja de acessórios e assistência técnica de celulares do Barreirinha,
+            dentro do <strong>Supermercado Condor da Av. Anita Garibaldi</strong>. Atendimento rápido,
+            peças com garantia e orçamento sem compromisso.
+          </p>
+
+          <div class="hero__actions" data-reveal>
+            <a class="btn btn--primary btn--lg btn--glow" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
+              <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
+              Pedir orçamento
+            </a>
+            <a class="btn btn--ghost btn--lg" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Anita%20Garibaldi%2C%206148%2C%20Barreirinha%2C%20Curitiba%20-%20PR" target="_blank" rel="noopener noreferrer">
+              Como chegar
+              <svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </div>
+
+          <ul class="hero__facts" data-reveal>
+            <li><strong>R$&nbsp;0</strong><span>no diagnóstico</span></li>
+            <li><strong>Na hora</strong><span>o seu orçamento</span></li>
+            <li><strong>Garantia</strong><span>em todo reparo</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__stage" data-tilt>
+          <div class="device" data-reveal>
+            <div class="device__frame">
+              <picture>
+                <source srcset="img/loja.webp" type="image/webp">
+                <img src="img/loja.jpg" width="1000" height="1333"
+                     alt="Quiosque da Cellfie dentro do Supermercado Condor, com vitrines de acessórios, fones, caixas de som e celulares em exposição"
+                     fetchpriority="high" decoding="async">
+              </picture>
+              <span class="device__shine" aria-hidden="true"></span>
+            </div>
+            <span class="device__cam" aria-hidden="true"></span>
+            <span class="device__notch" aria-hidden="true"></span>
+          </div>
+
+          <div class="float-card float-card--a" aria-hidden="true">
+            <span class="float-card__icon"><svg class="ic"><use href="#i-check"></use></svg></span>
+            <span><strong>Diagnóstico grátis</strong><small>Entenda antes de pagar</small></span>
+          </div>
+          <div class="float-card float-card--b" aria-hidden="true">
+            <span class="float-card__icon"><svg class="ic"><use href="#i-cart"></use></svg></span>
+            <span><strong>Dentro do Condor</strong><small>Faz as compras e busca</small></span>
+          </div>
         </div>
       </div>
-      <figure class="hero__media">
-        <picture>
-          <source srcset="img/loja.webp" type="image/webp">
-          <img src="img/loja.jpg" width="1000" height="1333"
-               alt="Quiosque da Cellfie dentro do Supermercado Condor, com vitrines de acessórios, fones, caixas de som e celulares em exposição"
-               fetchpriority="high" decoding="async">
-        </picture>
-      </figure>
+
+      <a class="scroll-cue" href="#servicos" aria-label="Rolar para os serviços"><span></span></a>
     </section>
 
-    <!-- Faixa de destaques -->
-    <div class="wrap">
-      <div class="strip">
-        <div class="strip__item">
-          <strong>Loja recém-inaugurada</strong>
-          <span>Dentro do Condor da Anita Garibaldi</span>
+    <!-- Fitas cruzadas -->
+    <div class="tapes" aria-hidden="true">
+      <div class="tape tape--yellow">
+        <div class="tape__track">
+          <span>Troca de tela</span><i>✦</i><span>Troca de bateria</span><i>✦</i><span>Películas 3D</span><i>✦</i><span>Conector de carga</span><i>✦</i><span>Capas e cases</span><i>✦</i><span>Fones e caixas de som</span><i>✦</i><span>Carregadores</span><i>✦</i>
+          <span>Troca de tela</span><i>✦</i><span>Troca de bateria</span><i>✦</i><span>Películas 3D</span><i>✦</i><span>Conector de carga</span><i>✦</i><span>Capas e cases</span><i>✦</i><span>Fones e caixas de som</span><i>✦</i><span>Carregadores</span><i>✦</i>
         </div>
-        <div class="strip__item">
-          <strong>Diagnóstico gratuito</strong>
-          <span>Você entende o problema antes de pagar</span>
-        </div>
-        <div class="strip__item">
-          <strong>Orçamento na hora</strong>
-          <span>Sem espera e sem compromisso</span>
+      </div>
+      <div class="tape tape--dark">
+        <div class="tape__track tape__track--rev">
+          <span>Diagnóstico gratuito</span><i>●</i><span>Orçamento na hora</span><i>●</i><span>Peças com garantia</span><i>●</i><span>Barreirinha · Curitiba</span><i>●</i>
+          <span>Diagnóstico gratuito</span><i>●</i><span>Orçamento na hora</span><i>●</i><span>Peças com garantia</span><i>●</i><span>Barreirinha · Curitiba</span><i>●</i>
         </div>
       </div>
     </div>
 
-    <div class="wrap">
-
-      <!-- Serviços -->
-      <section class="section" id="servicos">
-        <header class="section__head">
+    <!-- Serviços -->
+    <section class="section" id="servicos">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
           <div>
-            <p class="eyebrow">O que fazemos</p>
-            <h2>Duas frentes, um só lugar</h2>
+            <p class="eyebrow">01 — O que fazemos</p>
+            <h2>Duas frentes.<br><span class="text-neon">Um só lugar.</span></h2>
           </div>
-          <p>Da película que protege até o reparo que devolve seu aparelho ao normal.</p>
+          <p>Da película que protege até o reparo que devolve seu aparelho ao normal — tudo no mesmo balcão.</p>
         </header>
 
-        <div class="services__grid">
-          <article class="svc">
-            <div class="svc__top">
-              <span class="svc__icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg></span>
-              <span class="svc__num">01</span>
-            </div>
-            <h3>Acessórios</h3>
-            <p class="svc__desc">Tudo para proteger e completar o seu aparelho, das principais marcas.</p>
-            <ul class="svc__list">
-              <li>Capas e cases resistentes</li>
-              <li>Películas 3D e de vidro temperado</li>
-              <li>Carregadores, cabos e power banks</li>
-              <li>Fones e caixas de som</li>
-              <li>Suportes e adaptadores</li>
+        <div class="bento">
+          <article class="tile tile--hero" data-reveal data-glow>
+            <span class="tile__num" aria-hidden="true">01</span>
+            <span class="tile__icon"><svg class="ic" aria-hidden="true"><use href="#i-crack"></use></svg></span>
+            <p class="tile__kicker">Assistência técnica</p>
+            <h3>Tela trincada? Touch parou?</h3>
+            <p>Troca de tela e touch com peças testadas, diagnóstico transparente e garantia formal no serviço.</p>
+            <ul class="chips">
+              <li>Troca de tela</li>
+              <li>Touch</li>
+              <li>Garantia formal</li>
             </ul>
           </article>
 
-          <article class="svc">
-            <div class="svc__top">
-              <span class="svc__icon"><svg class="ic" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
-              <span class="svc__num">02</span>
-            </div>
-            <h3>Assistência técnica</h3>
-            <p class="svc__desc">Reparos com diagnóstico transparente e peças com garantia formal.</p>
-            <ul class="svc__list">
-              <li>Troca de tela e touch</li>
-              <li>Troca de bateria</li>
-              <li>Reparo de conector de carga</li>
-              <li>Limpeza e revisão geral</li>
-              <li>Diagnóstico gratuito</li>
+          <article class="tile" data-reveal data-glow>
+            <span class="tile__icon"><svg class="ic" aria-hidden="true"><use href="#i-battery"></use></svg></span>
+            <h3>Troca de bateria</h3>
+            <p>Bateria que não segura carga volta a durar o dia todo.</p>
+          </article>
+
+          <article class="tile" data-reveal data-glow>
+            <span class="tile__icon"><svg class="ic" aria-hidden="true"><use href="#i-plug"></use></svg></span>
+            <h3>Conector de carga</h3>
+            <p>Mau contato ou carregamento lento resolvidos.</p>
+          </article>
+
+          <article class="tile" data-reveal data-glow>
+            <span class="tile__icon"><svg class="ic" aria-hidden="true"><use href="#i-spark"></use></svg></span>
+            <h3>Limpeza e revisão</h3>
+            <p>Revisão geral para o aparelho voltar a funcionar redondo.</p>
+          </article>
+
+          <article class="tile tile--wide tile--accessories" data-reveal data-glow>
+            <span class="tile__num" aria-hidden="true">02</span>
+            <span class="tile__icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+            <p class="tile__kicker">Acessórios</p>
+            <h3>Tudo para proteger e completar o seu aparelho</h3>
+            <ul class="acc">
+              <li><svg class="ic" aria-hidden="true"><use href="#i-shield"></use></svg>Capas e cases resistentes</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg>Películas 3D e vidro temperado</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-bolt"></use></svg>Carregadores, cabos e power banks</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-headphones"></use></svg>Fones e caixas de som</li>
+              <li><svg class="ic" aria-hidden="true"><use href="#i-wrench"></use></svg>Suportes e adaptadores</li>
             </ul>
+          </article>
+
+          <article class="tile tile--cta" data-reveal>
+            <h3>Não achou o seu problema aqui?</h3>
+            <p>Manda uma foto ou descreve o defeito no WhatsApp.</p>
+            <a class="btn btn--ink" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
+              <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
+              Chamar agora
+            </a>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Diferenciais -->
-      <section class="section" id="diferenciais">
-        <header class="section__head section__head--stack">
-          <p class="eyebrow">Por que a Cellfie</p>
-          <h2>Uma loja nova, um jeito sério de atender</h2>
+    <!-- Como funciona -->
+    <section class="section section--alt" id="como-funciona">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">02 — Como funciona</p>
+            <h2>Do problema ao celular<br><span class="text-neon">pronto na mão.</span></h2>
+          </div>
+          <p>Sem surpresa na conta: você só aprova o reparo depois de saber exatamente quanto vai custar.</p>
+        </header>
+
+        <ol class="steps" data-steps>
+          <li class="step" data-reveal>
+            <span class="step__n">1</span>
+            <h3>Traga o aparelho</h3>
+            <p>Passe na loja dentro do Condor da Anita Garibaldi — tem estacionamento no local.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">2</span>
+            <h3>Diagnóstico grátis</h3>
+            <p>A gente avalia o defeito e explica o que aconteceu, sem cobrar nada por isso.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">3</span>
+            <h3>Você aprova</h3>
+            <p>Orçamento na hora e sem compromisso. Só seguimos com o seu ok.</p>
+          </li>
+          <li class="step" data-reveal>
+            <span class="step__n">4</span>
+            <h3>Busque pronto</h3>
+            <p>A maioria dos reparos simples fica pronta enquanto você faz as compras.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Diferenciais -->
+    <section class="section" id="diferenciais">
+      <div class="wrap">
+        <header class="section__head" data-reveal>
+          <div>
+            <p class="eyebrow">03 — Por que a Cellfie</p>
+            <h2>Loja nova.<br><span class="text-neon">Atendimento sério.</span></h2>
+          </div>
         </header>
 
         <div class="diffs">
-          <div class="diff">
-            <span class="diff__rule"></span>
-            <h3>Atendimento no mesmo dia</h3>
+          <div class="diff" data-reveal data-glow>
+            <p class="diff__big">Mesmo dia</p>
+            <h3>Atendimento rápido</h3>
             <p>A maioria dos reparos simples fica pronta enquanto você faz as compras no Condor.</p>
           </div>
-          <div class="diff">
-            <span class="diff__rule"></span>
-            <h3>Peças com garantia</h3>
+          <div class="diff" data-reveal data-glow>
+            <p class="diff__big">Garantia</p>
+            <h3>Peças testadas</h3>
             <p>Componentes testados e garantia formal em todo serviço de assistência técnica.</p>
           </div>
-          <div class="diff">
-            <span class="diff__rule"></span>
+          <div class="diff" data-reveal data-glow>
+            <p class="diff__big">R$&nbsp;0</p>
             <h3>Orçamento sem compromisso</h3>
-            <p>Você só aprova o reparo depois de saber exatamente quanto vai custar.</p>
+            <p>Diagnóstico gratuito. Você só aprova depois de saber exatamente quanto vai custar.</p>
           </div>
-          <div class="diff">
-            <span class="diff__rule"></span>
+          <div class="diff" data-reveal data-glow>
+            <p class="diff__big">Condor</p>
             <h3>Fácil de achar</h3>
             <p>Dentro do Supermercado Condor da Anita Garibaldi, com estacionamento no local.</p>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- A loja -->
-      <section class="section" id="loja">
-        <div class="loja">
-          <div class="loja__text">
-            <p class="eyebrow">Onde estamos</p>
-            <h2>Passe na loja</h2>
-            <p>Estamos anexos ao Supermercado Condor, na Barreirinha. Chega de perto e traz o aparelho.</p>
-            <div class="loja__actions">
+    <!-- A loja -->
+    <section class="section section--alt" id="loja">
+      <div class="wrap loja">
+        <figure class="loja__photo" data-reveal>
+          <picture>
+            <source srcset="img/loja.webp" type="image/webp">
+            <img src="img/loja.jpg" width="1000" height="1333" loading="lazy" decoding="async"
+                 alt="Vitrines iluminadas da Cellfie com capas, celulares, fones e caixas de som">
+          </picture>
+          <figcaption>
+            <svg class="ic" aria-hidden="true"><use href="#i-pin"></use></svg>
+            Anexo ao Supermercado Condor · Barreirinha
+          </figcaption>
+        </figure>
+
+        <div class="loja__info">
+          <div data-reveal>
+            <p class="eyebrow">04 — Onde estamos</p>
+            <h2>Passe na loja.<br><span class="text-neon">Traz o aparelho.</span></h2>
+          </div>
+
+          <div class="card" data-reveal data-glow>
+            <div class="card__head">
+              <p class="card__name">Cellfie — Acessórios e Assistência</p>
+              <p class="pill pill--sm">
+                <span class="status-dot" data-status-dot></span>
+                <span data-status-short>Horário</span>
+              </p>
+            </div>
+            <address>
+              Av. Anita Garibaldi, 6148 — Barreirinha<br>
+              Curitiba – PR · CEP 80540-400<br>
+              Anexo ao Supermercado Condor
+            </address>
+            <table class="hours">
+              <caption class="sr-only">Horário de funcionamento</caption>
+              <tbody>
+                <tr data-days="1,2,3,4,5"><th scope="row">Segunda a sexta</th><td>9h – 18h</td></tr>
+                <tr data-days="6"><th scope="row">Sábado</th><td>9h – 13h</td></tr>
+                <tr data-days="0"><th scope="row">Domingo</th><td>Fechado</td></tr>
+              </tbody>
+            </table>
+            <div class="card__actions">
               <a class="btn btn--primary" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
                 <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
-                Falar no WhatsApp
+                WhatsApp
               </a>
               <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida%20Anita%20Garibaldi%2C%206148%2C%20Barreirinha%2C%20Curitiba%20-%20PR" target="_blank" rel="noopener noreferrer">
                 Abrir no mapa
@@ -257,39 +397,25 @@
               </a>
             </div>
           </div>
-
-          <div class="loja__card">
-            <p class="loja__card-name">Cellfie — Acessórios e Assistência</p>
-            <address>
-              Av. Anita Garibaldi, 6148 — Barreirinha<br>
-              Curitiba – PR · CEP 80540-400<br>
-              Anexo ao Supermercado Condor
-            </address>
-            <table class="hours">
-              <tbody>
-                <tr><td>Segunda a sexta</td><td>9h – 18h</td></tr>
-                <tr><td>Sábado</td><td>9h – 13h</td></tr>
-                <tr><td>Domingo</td><td>Fechado</td></tr>
-              </tbody>
-            </table>
-          </div>
         </div>
-      </section>
-
-    </div>
+      </div>
+    </section>
 
     <!-- Chamada final -->
     <section class="cta" id="contato">
+      <div class="cta__pattern" aria-hidden="true"></div>
       <div class="wrap cta__inner">
-        <div>
-          <p class="eyebrow">Fale com a gente</p>
-          <h2>Alguma dúvida sobre o seu aparelho?</h2>
-          <p>Manda uma mensagem no WhatsApp — a gente responde rápido e sem compromisso.</p>
-        </div>
-        <div class="cta__side">
-          <a class="btn btn--ink btn--lg" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
+        <p class="eyebrow eyebrow--ink" data-reveal>Fale com a gente</p>
+        <h2 class="cta__title" data-reveal>Bora deixar seu<br>celular novo de novo?</h2>
+        <p class="cta__text" data-reveal>Manda uma mensagem no WhatsApp — a gente responde rápido e sem compromisso.</p>
+        <div class="cta__actions" data-reveal>
+          <a class="btn btn--ink btn--xl" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer">
             <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
-            WhatsApp (41) 99805-4597
+            (41) 99805-4597
+          </a>
+          <a class="btn btn--ink-ghost btn--xl" href="https://instagram.com/celfie_barreirinha" target="_blank" rel="noopener noreferrer">
+            <svg class="ic" aria-hidden="true"><use href="#i-insta"></use></svg>
+            @celfie_barreirinha
           </a>
         </div>
       </div>
@@ -300,17 +426,23 @@
   <footer class="site-footer">
     <div class="wrap site-footer__grid">
       <div class="site-footer__brand">
-        <img src="logo.jpeg" width="180" height="54" alt="Cellfie — Acessórios e Assistência">
+        <a class="brand" href="#inicio" aria-label="Cellfie — voltar ao topo">
+          <svg class="brand__mark" aria-hidden="true"><use href="#i-logo"></use></svg>
+          <span class="brand__text">
+            <span class="brand__name">Cellfie</span>
+            <span class="brand__tag">Acessórios e assistência</span>
+          </span>
+        </a>
         <p>Acessórios e assistência técnica de celulares em Curitiba.</p>
       </div>
 
       <nav class="site-footer__col" aria-label="Navegação do rodapé">
         <h4>Navegação</h4>
         <ul>
-          <li><a href="#inicio">Início</a></li>
           <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#diferenciais">Diferenciais</a></li>
           <li><a href="#loja">A loja</a></li>
-          <li><a href="#contato">Contato</a></li>
         </ul>
       </nav>
 
@@ -322,7 +454,18 @@
           <li>Av. Anita Garibaldi, 6148 — Barreirinha</li>
         </ul>
       </div>
+
+      <div class="site-footer__col">
+        <h4>Horário</h4>
+        <ul>
+          <li>Seg a sex · 9h – 18h</li>
+          <li>Sábado · 9h – 13h</li>
+          <li>Domingo · Fechado</li>
+        </ul>
+      </div>
     </div>
+
+    <p class="site-footer__giant" aria-hidden="true">CELLFIE</p>
 
     <nav class="wrap site-footer__legal" aria-label="Políticas e privacidade">
       <a href="privacidade/">Política de Privacidade</a>
@@ -335,6 +478,11 @@
       <p>© 2026 Cellfie — Acessórios e Assistência. Todos os direitos reservados.</p>
     </div>
   </footer>
+
+  <!-- Botão flutuante de WhatsApp -->
+  <a class="fab" href="https://wa.me/5541998054597?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Cellfie." target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp">
+    <svg class="ic" aria-hidden="true"><use href="#i-whats"></use></svg>
+  </a>
 
   <!-- Aviso de privacidade (exibido só quando ainda não há registro de escolha) -->
   <aside class="cookie-banner" id="cookie-banner" role="dialog" aria-modal="false"

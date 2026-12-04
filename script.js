@@ -44,12 +44,14 @@
   function closeMenu() {
     if (!menu || !toggle) return;
     menu.classList.remove("is-open");
+    document.documentElement.classList.remove("menu-open");
     toggle.setAttribute("aria-expanded", "false");
     toggle.setAttribute("aria-label", "Abrir menu");
   }
   function openMenu() {
     if (!menu || !toggle) return;
     menu.classList.add("is-open");
+    document.documentElement.classList.add("menu-open");
     toggle.setAttribute("aria-expanded", "true");
     toggle.setAttribute("aria-label", "Fechar menu");
   }
@@ -69,11 +71,181 @@
       if (e.target.closest(".nav") || e.target.closest(".nav__toggle")) return;
       closeMenu();
     });
-    var mq = window.matchMedia("(min-width: 841px)");
+    var mq = window.matchMedia("(min-width: 861px)");
     var syncMq = function () { if (mq.matches) closeMenu(); };
     if (mq.addEventListener) { mq.addEventListener("change", syncMq); }
     else if (mq.addListener) { mq.addListener(syncMq); }
   }
+
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  /* ---------------------------------------------------------
+     2b. Animações de entrada ao rolar (com atraso escalonado)
+     --------------------------------------------------------- */
+  var revealEls = document.querySelectorAll("[data-reveal], [data-steps]");
+  revealEls.forEach(function (el) {
+    var parent = el.parentElement;
+    if (!parent) return;
+    var siblings = Array.prototype.filter.call(parent.children, function (c) {
+      return c.hasAttribute("data-reveal");
+    });
+    var i = siblings.indexOf(el);
+    if (i > 0) el.style.setProperty("--d", Math.min(i * 0.09, 0.5) + "s");
+  });
+  if ("IntersectionObserver" in window && !reduceMotion) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    revealEls.forEach(function (el) { io.observe(el); });
+  } else {
+    revealEls.forEach(function (el) { el.classList.add("is-in"); });
+  }
+
+  /* ---------------------------------------------------------
+     2c. Brilho que segue o cursor (hero + cartões)
+     --------------------------------------------------------- */
+  if (finePointer && !reduceMotion) {
+    var hero = document.querySelector("[data-spotlight]");
+    var device = document.querySelector(".device");
+    if (hero) {
+      var raf = 0;
+      hero.addEventListener("pointermove", function (e) {
+        if (raf) return;
+        raf = window.requestAnimationFrame(function () {
+          raf = 0;
+          var r = hero.getBoundingClientRect();
+          var px = (e.clientX - r.left) / r.width;
+          var py = (e.clientY - r.top) / r.height;
+          hero.style.setProperty("--x", (px * 100).toFixed(1) + "%");
+          hero.style.setProperty("--y", (py * 100).toFixed(1) + "%");
+          if (device) {
+            device.style.setProperty("--ry", ((px - 0.5) * 24 - 6).toFixed(2) + "deg");
+            device.style.setProperty("--rx", ((0.5 - py) * 16 + 4).toFixed(2) + "deg");
+          }
+        });
+      });
+      hero.addEventListener("pointerleave", function () {
+        if (device) {
+          device.style.removeProperty("--ry");
+          device.style.removeProperty("--rx");
+        }
+      });
+    }
+
+    document.querySelectorAll("[data-glow]").forEach(function (el) {
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        el.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+  }
+
+  /* ---------------------------------------------------------
+     2d. Botão flutuante + link ativo no menu
+     --------------------------------------------------------- */
+  var heroSection = document.getElementById("inicio");
+  if (heroSection) {
+    var onScrollFab = function () {
+      var limit = heroSection.offsetHeight * 0.6;
+      document.body.classList.toggle("show-fab", window.scrollY > limit);
+    };
+    onScrollFab();
+    window.addEventListener("scroll", onScrollFab, { passive: true });
+  }
+
+  if (menu && "IntersectionObserver" in window) {
+    var links = menu.querySelectorAll('a[href^="#"]');
+    var byId = {};
+    links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var link = byId[entry.target.id];
+        if (!link) return;
+        if (entry.isIntersecting) {
+          links.forEach(function (l) { l.classList.remove("is-active"); });
+          link.classList.add("is-active");
+        } else {
+          link.classList.remove("is-active");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(byId).forEach(function (id) {
+      var sec = document.getElementById(id);
+      if (sec) spy.observe(sec);
+    });
+  }
+
+  /* ---------------------------------------------------------
+     2e. Status "aberto agora" (horário de Curitiba)
+     Seg–sex 9h–18h · Sáb 9h–13h · Dom fechado
+     --------------------------------------------------------- */
+  var HOURS = { 0: null, 1: [9, 18], 2: [9, 18], 3: [9, 18], 4: [9, 18], 5: [9, 18], 6: [9, 13] };
+  var DAY_NAMES = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+
+  function nowInCuritiba() {
+    try {
+      var parts = new Intl.DateTimeFormat("en-US", {
+        timeZone: "America/Sao_Paulo",
+        weekday: "short",
+        hour: "numeric",
+        minute: "numeric",
+        hour12: false
+      }).formatToParts(new Date());
+      var map = {};
+      parts.forEach(function (p) { map[p.type] = p.value; });
+      var days = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      return { day: days[map.weekday], hour: (parseInt(map.hour, 10) % 24) + parseInt(map.minute, 10) / 60 };
+    } catch (e) {
+      var d = new Date();
+      return { day: d.getDay(), hour: d.getHours() + d.getMinutes() / 60 };
+    }
+  }
+
+  function nextOpening(day, hour) {
+    for (var i = 0; i < 8; i++) {
+      var d = (day + i) % 7;
+      var h = HOURS[d];
+      if (!h) continue;
+      if (i === 0 && hour >= h[0]) continue;
+      var when = i === 0 ? "hoje" : i === 1 ? "amanhã" : DAY_NAMES[d];
+      return "abre " + when + " às " + h[0] + "h";
+    }
+    return "";
+  }
+
+  function updateStatus() {
+    var statusEls = document.querySelectorAll("[data-status]");
+    var shortEls = document.querySelectorAll("[data-status-short]");
+    var dots = document.querySelectorAll("[data-status-dot]");
+    if (!statusEls.length && !shortEls.length) return;
+
+    var now = nowInCuritiba();
+    var today = HOURS[now.day];
+    var open = !!(today && now.hour >= today[0] && now.hour < today[1]);
+    var long = open
+      ? "Aberto agora · fecha às " + today[1] + "h"
+      : "Fechado agora · " + nextOpening(now.day, now.hour);
+
+    statusEls.forEach(function (el) { el.textContent = long; });
+    shortEls.forEach(function (el) { el.textContent = open ? "Aberto agora" : "Fechado agora"; });
+    dots.forEach(function (el) {
+      el.classList.toggle("is-open", open);
+      el.classList.toggle("is-closed", !open);
+    });
+    document.querySelectorAll(".hours tr[data-days]").forEach(function (tr) {
+      var days = tr.getAttribute("data-days").split(",");
+      tr.classList.toggle("is-today", days.indexOf(String(now.day)) !== -1);
+    });
+  }
+  updateStatus();
+  window.setInterval(updateStatus, 60000);
 
   /* ---------------------------------------------------------
      3. Preferências de privacidade / consentimento
@@ -141,9 +313,12 @@
 
   function hideBanner() {
     if (banner) banner.hidden = true;
+    document.body.classList.remove("has-banner");
   }
   function showBanner() {
-    if (banner) banner.hidden = false;
+    if (!banner) return;
+    banner.hidden = false;
+    document.body.classList.add("has-banner");
   }
 
   function openPrefs() {
